@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vestappe - Moda Masculina Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #dc0000;
+            --dark-red: #8b0000;
+            --dark-bg: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --light-gray: #2a2a2a;
+        }
+
+        body.light-theme {
+            --primary-red: #dc0000;
+            --dark-red: #8b0000;
+            --dark-bg: #f5f5f5;
+            --dark-gray: #ffffff;
+            --light-gray: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        body.light-theme {
+            color: #333;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--primary-red);
+            padding: 8px 0;
+            font-size: 0.85rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--dark-gray) !important;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(220, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--primary-red) !important;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        body.light-theme .nav-link {
+            color: #333 !important;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-red) !important;
+        }
+
+        .btn-cart, .btn-login {
+            background-color: var(--primary-red);
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            margin-left: 10px;
+        }
+
+        .btn-cart:hover, .btn-login:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--primary-red);
+            color: var(--primary-red);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 10px;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--primary-red);
+            color: #fff;
+        }
+
+        /* Mobile menu fixes */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background-color: var(--dark-gray);
+                padding: 20px;
+                margin-top: 10px;
+                border-radius: 10px;
+            }
+
+            .nav-link {
+                padding: 10px 0;
+            }
+
+            .btn-cart, .btn-login, .theme-toggle {
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-red) 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.light-theme .hero-section {
+            background: linear-gradient(135deg, #ffffff 0%, #ffcccb 100%);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('img/MascMode.jpg') center/cover no-repeat;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        body.light-theme .hero-title {
+            color: #333;
+            text-shadow: 2px 2px 4px rgba(220,0,0,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        body.light-theme .hero-subtitle {
+            color: #666;
+        }
+
+        .btn-shop-now {
+            background-color: var(--primary-red);
+            color: #fff;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-shop-now:hover {
+            background-color: #fff;
+            color: var(--primary-red);
+            transform: scale(1.05);
+        }
+
+        /* Category Cards */
+        .category-section {
+            padding: 60px 0;
+            background-color: var(--dark-bg);
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-red);
+            letter-spacing: 3px;
+        }
+
+        .category-card {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover::before {
+            background: linear-gradient(to bottom, rgba(220,0,0,0.5), rgba(0,0,0,0.9));
+        }
+
+        .category-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-text {
+            position: absolute;
+            bottom: 40px;
+            left: 30px;
+            z-index: 2;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            letter-spacing: 2px;
+        }
+
+        /* Features */
+        .features-section {
+            background-color: var(--dark-gray);
+            padding: 50px 0;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        body.light-theme .feature-title {
+            color: #333;
+        }
+
+        /* Products Preview */
+        .products-section {
+            padding: 60px 0;
+            background-color: var(--dark-bg);
+        }
+
+        .product-card {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+
+        body.light-theme .product-card {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(220, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-red);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        body.light-theme .product-title {
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            font-weight: 700;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background-color: var(--primary-red);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--dark-red);
+        }
+
+        /* Modal */
+        .modal-content {
+            background-color: var(--dark-gray);
+            color: #fff;
+        }
+
+        body.light-theme .modal-content {
+            color: #333;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .form-control {
+            background-color: var(--light-gray);
+            border: 1px solid var(--light-gray);
+            color: #fff;
+        }
+
+        body.light-theme .form-control {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            color: #333;
+        }
+
+        .form-control:focus {
+            background-color: var(--light-gray);
+            border-color: var(--primary-red);
+            color: #fff;
+        }
+
+        body.light-theme .form-control:focus {
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-gray);
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        body.light-theme .footer-links a {
+            color: #666;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .social-icons {
+            font-size: 1.5rem;
+        }
+
+        .social-icons a {
+            color: #fff;
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+
+        body.light-theme .social-icons a {
+            color: #333;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-red);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--light-gray);
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+            color: #888;
+        }
+
+        .about-text {
+            color: #bbb;
+            line-height: 1.8;
+        }
+
+        body.light-theme .about-text {
+            color: #666;
+        }
+
+        /* Content Pages */
+        .content-page {
+            min-height: 60vh;
+            padding: 80px 0;
+        }
+
+        .content-page h1 {
+            font-family: 'Bebas Neue', cursive;
+            color: var(--primary-red);
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .content-page h2 {
+            font-family: 'Bebas Neue', cursive;
+            color: var(--primary-red);
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .content-page p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        body.light-theme .content-page p {
+            color: #555;
+        }
+
+        .btn-back {
+            background-color: var(--primary-red);
+            color: #fff;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background-color: var(--dark-red);
+            color: #fff;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <small><i class="fas fa-shipping-fast"></i> FRETE GRÁTIS em compras acima de R$ 299</small>
+                <small><i class="fas fa-percentage"></i> Até 50% OFF em produtos selecionados</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">VESTAPPE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('home')">INÍCIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#categorias" onclick="showPage('home')">CATEGORIAS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#produtos" onclick="showPage('home')">PRODUTOS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('sobre')">SOBRE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('contato')">CONTATO</a></li>
+                </ul>
+                <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center">
+                    <button class="btn-login" onclick="openLoginModal()">
+                        <i class="fas fa-user"></i> LOGIN
+                    </button>
+                    <button class="btn-cart" onclick="openLoginModal()">
+                        <i class="fas fa-shopping-cart"></i> CARRINHO (0)
+                    </button>
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <i class="fas fa-adjust"></i> TEMA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center hero-content">
+                    <div class="col-lg-6">
+                        <h1 class="hero-title">ESTILO MASCULINO REDEFINIDO</h1>
+                        <p class="hero-subtitle">Moda urbana premium com qualidade excepcional</p>
+                        <button class="btn-shop-now" onclick="document.getElementById('categorias').scrollIntoView({behavior: 'smooth'})">COMPRAR AGORA</button>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <i class="fas fa-tshirt" style="font-size: 15rem; color: rgba(255,255,255,0.1);"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Category Section-->
+<section class="category-section" id="categorias">
+    <div class="container">
+        <h2 class="section-title">NOSSAS CATEGORIAS</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=800&fit=crop" alt="Camisetas" class="category-image">
+                    <h3 class="category-text">CAMISETAS</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&h=800&fit=crop" alt="Tênis" class="category-image">
+                    <h3 class="category-text">TÊNIS</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&h=800&fit=crop" alt="Moletons" class="category-image">
+                    <h3 class="category-text">MOLETONS</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=800&h=800&fit=crop" alt="Calças" class="category-image">
+                    <h3 class="category-text">CALÇAS</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&h=800&fit=crop" alt="Jaquetas" class="category-image">
+                    <h3 class="category-text">JAQUETAS</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800&h=800&fit=crop" alt="Relógios" class="category-image">
+                    <h3 class="category-text">RELÓGIOS</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+        <!-- Features -->
+        <section class="features-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="feature-box">
+                            <div class="feature-icon"><i class="fas fa-truck"></i></div>
+                            <h4 class="feature-title">ENTREGA RÁPIDA</h4>
+                            <p class="text-muted">Receba em até 7 dias úteis</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="feature-box">
+                            <div class="feature-icon"><i class="fas fa-undo"></i></div>
+                            <h4 class="feature-title">TROCA GRÁTIS</h4>
+                            <p class="text-muted">30 dias para trocar</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="feature-box">
+                            <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                            <h4 class="feature-title">COMPRA SEGURA</h4>
+                            <p class="text-muted">Seus dados protegidos</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="feature-box">
+                            <div class="feature-icon"><i class="fas fa-star"></i></div>
+                            <h4 class="feature-title">QUALIDADE PREMIUM</h4>
+                            <p class="text-muted">Produtos selecionados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       <!-- Products Section - SUBSTITUIR A SEÇÃO COMPLETA -->
+<section class="products-section" id="produtos">
+    <div class="container">
+        <h2 class="section-title">PRODUTOS EM DESTAQUE</h2>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_945381-MLB74484926831_022024-O.webp" alt="Camiseta Básica Premium" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Camiseta Básica Premium</h4>
+                        <p class="text-muted">100% Algodão Penteado</p>
+                        <p class="product-price">R$ 49,90</p>
+                        <button class="btn-add-cart">ADICIONAR AO CARRINHO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_688577-MLB74967068366_032024-O.webp" alt="Tênis Esportivo" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Tênis Esportivo Caminhada</h4>
+                        <p class="text-muted">Amortecimento EVA</p>
+                        <p class="product-price">R$ 159,90</p>
+                        <button class="btn-add-cart">ADICIONAR AO CARRINHO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_948626-MLB72215448645_102023-O.webp" alt="Moletom Urban Style" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Moletom Urban com Capuz</h4>
+                        <p class="text-muted">Capuz e Bolso Canguru</p>
+                        <p class="product-price">R$ 129,90</p>
+                        <button class="btn-add-cart">ADICIONAR AO CARRINHO</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_612905-MLB73799396285_012024-O.webp" alt="Relógio Esportivo Digital" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Relógio Digital Esportivo</h4>
+                        <p class="text-muted">Resistente à Água 5ATM</p>
+                        <p class="product-price">R$ 79,90</p>
+                        <button class="btn-add-cart">ADICIONAR AO CARRINHO</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Sobre Nós Page -->
+    <div id="sobrePage" class="hidden">
+        <section class="content-page">
+            <div class="container">
+                <a href="#" onclick="showPage('home')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+                <h1>NOSSA HISTÓRIA</h1>
+                
+                <p>
+                    A história da Vestappe começa em 2024, fruto de uma visão compartilhada por um grupo de entusiastas da moda masculina que acreditavam que todo homem merece ter acesso a roupas de qualidade sem pagar fortunas por isso.
+                </p>
+                
+                <p>
+                    Tudo começou quando percebemos uma lacuna no mercado: havia lojas caras demais ou opções de baixa qualidade, sem meio-termo. Os homens modernos queriam algo diferente – qualidade premium com preços justos e uma experiência de compra descomplicada.
+                </p>
+                
+                <p>
+                    Decidimos então criar a Vestappe, unindo o melhor dos dois mundos: curadoria especializada de produtos de alta qualidade com um modelo de negócio enxuto que nos permite oferecer preços competitivos. O nome Vestappe vem da união de "vest" (vestir, em inglês) e "appe" (aplicação), representando nossa missão de aplicar o melhor da moda masculina no dia a dia dos homens.
+                </p>
+                
+                <p>
+                    Desde o início, nossa filosofia sempre foi clara: testar cada produto pessoalmente antes de disponibilizar, trabalhar apenas com fornecedores confiáveis e manter um relacionamento transparente com nossos clientes. Não queremos ser apenas mais uma loja online – queremos ser seu parceiro de estilo.
+                </p>
+                
+                <p>
+                    Hoje, atendemos centenas de clientes satisfeitos em todo o Brasil, e continuamos crescendo com a mesma paixão do primeiro dia. Cada feedback, cada sugestão e cada história de cliente nos inspira a melhorar continuamente.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Trabalhe Conosco Page -->
+    <div id="trabalheConoscoPage" class="hidden">
+        <section class="content-page">
+            <div class="container">
+                <a href="#" onclick="showPage('home')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+                <h1>TRABALHE CONOSCO</h1>
+                
+                <h2>Faça Parte da Nossa Equipe</h2>
+                <p>
+                    A Vestappe está sempre em busca de pessoas talentosas e apaixonadas por moda masculina para se juntar ao nosso time. Se você se identifica com nossos valores e quer fazer parte de uma empresa inovadora e em crescimento, queremos conhecer você!
+                </p>
+
+                <h2>Áreas de Atuação</h2>
+                <p>
+                    <strong>Atendimento ao Cliente:</strong> Buscamos pessoas comunicativas, empáticas e que gostem de ajudar os outros. Experiência em e-commerce é um diferencial.<br><br>
+                    
+                    <strong>Marketing Digital:</strong> Profissionais criativos com conhecimento em redes sociais, Google Ads, SEO e criação de conteúdo.<br><br>
+                    
+                    <strong>Curadoria de Produtos:</strong> Pessoas com bom gosto, atentas a tendências de moda e que saibam avaliar qualidade de tecidos e acabamentos.<br><br>
+                    
+                    <strong>Logística e Operações:</strong> Profissionais organizados e detalhistas para gerenciar nossos processos de entrega e relacionamento com fornecedores.
+                </p>
+
+                <h2>O Que Oferecemos</h2>
+                <p>
+                    • Ambiente de trabalho colaborativo e descontraído<br>
+                    • Oportunidade de crescimento em uma empresa em expansão<br>
+                    • Desconto em produtos Vestappe<br>
+                    • Trabalho remoto (para algumas posições)<br>
+                    • Treinamento e desenvolvimento contínuo
+                </p>
+
+                <h2>Como Se Candidatar</h2>
+                <p>
+                    Envie seu currículo e uma carta de apresentação para <a href="mailto:mauriciodecamposhihi@gmail.com" style="color: var(--primary-red);">mauriciodecamposhihi@gmail.com</a> com o assunto "Trabalhe Conosco - [Sua Área de Interesse]".
+                </p>
+                <p>
+                    Conte-nos por que você quer fazer parte da Vestappe e o que você pode trazer de valor para nossa equipe. Aguardamos seu contato!
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Central de Ajuda Page -->
+    <div id="ajudaPage" class="hidden">
+        <section class="content-page">
+            <div class="container">
+                <a href="#" onclick="showPage('home')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+                <h1>CENTRAL DE AJUDA</h1>
+                
+                <h2>Perguntas Frequentes</h2>
+                
+                <h3 style="color: var(--primary-red); font-size: 1.3rem; margin-top: 30px;">Como faço meu pedido?</h3>
+                <p>
+                    Navegue pelo site, escolha os produtos desejados e clique em "Adicionar ao Carrinho". Quando terminar, clique no carrinho no topo da página e siga as instruções para finalizar a compra. Você precisará fazer login ou criar uma conta.
+                </p>
+
+                <h3 style="color: var(--primary-red); font-size: 1.3rem; margin-top: 30px;">Quais são as formas de pagamento?</h3>
+                <p>
+                    Aceitamos cartões de crédito (Visa, Mastercard, Elo, Amex), PIX e boleto bancário. Para compras no cartão, você pode parcelar em até 6x sem juros em compras acima de R$ 200.
+                </p>
+
+                <h3 style="color: var(--primary-red); font-size: 1.3rem; margin-top: 30px;">Quanto tempo demora a entrega?</h3>
+                <p>
+                    O prazo de entrega varia de acordo com sua região:<br>
+                    • Capitais e regiões metropolitanas: 3 a 7 dias úteis<br>
+                    • Interior: 5 a 12 dias úteis<br>
+                    • Regiões remotas: até 15 dias úteis<br><br>
+                    Você receberá um código de rastreamento assim que seu pedido for despachado.
+                </p>
+
+                <h3 style="color: var(--primary-red); font-size: 1.3rem; margin-top: 30px;">Como faço para rastrear meu pedido?</h3>
+                <p>
+                    Após o despacho do pedido, você receberá um e-mail com o código de rastreamento. Você também pode acompanhar pelo link enviado por SMS ou acessando "Meus Pedidos" em sua conta.
+                </p>
+
+                <h3 style="color: var(--primary-red); font-size: 1.3rem; margin-top: 30px;">Qual é a política de trocas e devoluções?</h3>
+                <p>
+                    Por trabalhar com dropshipping não temos politicas de devoluções ainda.
+                </p>
+
+                <h3 style="color: var(--primary-red); font-size: 1.3rem; margin-top: 30px;">Como escolher o tamanho certo?</h3>
+                <p>
+                    Em cada página de produto há uma tabela de medidas detalhada. Recomendamos que você meça uma peça similar que vista bem e compare com nossa tabela. Em caso de dúvida, entre em contato – teremos prazer em ajudar!
+                </p>
+
+                <h2>Ainda tem dúvidas?</h2>
+                <p>
+                    Entre em contato conosco através do e-mail <a href="mailto:mauriciodecamposhihi@gmail.com" style="color: var(--primary-red);">mauriciodecamposhihi@gmail.com</a> ou pelo WhatsApp (11) 99999-9999. Nosso horário de atendimento é de segunda a sexta, das 9h às 18h.
+                </p>
+            </div>
+        </section>
+    </div>
+
+   
+
+
+    <!-- Rastreamento Page -->
+    <div id="rastreamentoPage" class="hidden">
+        <section class="content-page">
+            <div class="container">
+                <a href="#" onclick="showPage('home')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+                <h1>RASTREAMENTO DE PEDIDOS</h1>
+                
+                <h2>Acompanhe Seu Pedido</h2>
+                <p>
+                    Após a confirmação do pagamento e despacho do seu pedido, você receberá um código de rastreamento por e-mail e SMS. Com esse código, você pode acompanhar a entrega em tempo real.
+                </p>
+
+                <h2>Como Rastrear</h2>
+                <p>
+                    <strong>Opção 1 - Pelo Site dos Correios:</strong><br>
+                    Acesse o site dos Correios (correios.com.br), clique em "Rastreamento" e insira seu código.<br><br>
+                    
+                    <strong>Opção 2 - Por E-mail:</strong><br>
+                    Clique no link de rastreamento enviado no e-mail de confirmação de despacho.<br><br>
+                    
+                    <strong>Opção 3 - Pela Sua Conta:</strong><br>
+                    Faça login em sua conta na Vestappe e acesse "Meus Pedidos" para ver o status atualizado.
+                </p>
+
+                <h2>Status do Pedido</h2>
+                <p>
+                    <strong>Pagamento Confirmado:</strong> Seu pagamento foi aprovado e o pedido está sendo preparado.<br><br>
+                    
+                    <strong>Pedido Despachado:</strong> Seu pedido foi enviado e está a caminho!<br><br>
+                    
+                    <strong>Em Trânsito:</strong> O produto está sendo transportado para sua cidade.<br><br>
+                    
+                    <strong>Saiu para Entrega:</strong> O produto está com o carteiro e será entregue em breve.<br><br>
+                    
+                    <strong>Entregue:</strong> Produto entregue com sucesso!
+                </p>
+
+                <h2>Prazos de Entrega</h2>
+                <p>
+                    Os prazos começam a contar a partir do despacho do pedido:<br><br>
+                    
+                    • Região Sudeste (capitais): 3 a 5 dias úteis<br>
+                    • Região Sudeste (interior): 5 a 8 dias úteis<br>
+                    • Outras capitais: 5 a 7 dias úteis<br>
+                    • Interior (demais regiões): 7 a 12 dias úteis<br>
+                    • Áreas remotas: até 15 dias úteis
+                </p>
+
+                <h2>Problemas com a Entrega?</h2>
+                <p>
+                    Se o prazo de entrega estiver vencido ou houver algum problema com o rastreamento, entre em contato conosco:<br><br>
+                    
+                    E-mail: <a href="mailto:mauriciodecamposhihi@gmail.com" style="color: var(--primary-red);">mauriciodecamposhihi@gmail.com</a><br>
+                    WhatsApp: (11) 99999-9999<br><br>
+                    
+                    Informe o número do pedido e descreva o problema. Resolveremos o mais rápido possível!
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Formas de Pagamento Page -->
+    <div id="pagamentoPage" class="hidden">
+        <section class="content-page">
+            <div class="container">
+                <a href="#" onclick="showPage('home')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+                <h1>FORMAS DE PAGAMENTO</h1>
+                
+                <h2>Cartão de Crédito</h2>
+                <p>
+                    Aceitamos as principais bandeiras:<br>
+                    • Visa<br>
+                    • Mastercard<br>
+                    • Elo<br>
+                    • American Express<br>
+                    • Hipercard<br>
+                    • Diners Club<br><br>
+                    
+                    <strong>Parcelamento:</strong> Parcele em até 6x sem juros em compras acima de R$ 200. Para compras abaixo desse valor, parcelamento em até 3x sem juros.<br><br>
+                    
+                    <strong>Segurança:</strong> Todas as transações são criptografadas e processadas em ambiente seguro. Seus dados nunca são armazenados em nossos servidores.
+                </p>
+
+                <h2>PIX</h2>
+                <p>
+                    Pagamento instantâneo com aprovação em minutos!<br><br>
+                    
+                    • Desconto de 5% em compras à vista via PIX<br>
+                    • Confirmação imediata<br>
+                    • Seu pedido é despachado mais rapidamente<br>
+                    • Disponível 24/7<br><br>
+                    
+                    Após finalizar o pedido, você receberá o QR Code para pagamento. Basta abrir o app do seu banco e escanear o código.
+                </p>
+
+                <h2>Boleto Bancário</h2>
+                <p>
+                    Pague em qualquer banco, casa lotérica ou pelo internet banking.<br><br>
+                    
+                    • Vencimento em 3 dias corridos<br>
+                    • Confirmação do pagamento em até 3 dias úteis<br>
+                    • Disponível apenas para compras acima de R$ 50<br><br>
+                    
+                    Atenção: O pedido só será despachado após a confirmação do pagamento do boleto.
+                </p>
+
+                <h2>Segurança nas Transações</h2>
+                <p>
+                    Sua segurança é nossa prioridade. Todas as compras na Vestappe são protegidas por:<br><br>
+                    
+                    • Certificado SSL (conexão criptografada)<br>
+                    • Plataforma de pagamento PCI Compliant<br>
+                    • Verificação antifraude<br>
+                    • Não armazenamos dados de cartão<br>
+                    • Proteção contra compras não autorizadas
+                </p>
+
+                <h2>Dúvidas sobre Pagamento</h2>
+                <p>
+                    Se tiver qualquer dúvida sobre pagamentos, entre em contato:<br><br>
+                    
+                    E-mail: <a href="mailto:mauriciodecamposhihi@gmail.com" style="color: var(--primary-red);">mauriciodecamposhihi@gmail.com</a><br>
+                    WhatsApp: (11) 99999-9999
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Política de Privacidade Page -->
+    <div id="privacidadePage" class="hidden">
+        <section class="content-page">
+            <div class="container">
+                <a href="#" onclick="showPage('home')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+                <h1>POLÍTICA DE PRIVACIDADE</h1>
+                
+                <p><em>Última atualização: Dezembro de 2024</em></p>
+
+                <h2>1. Informações que Coletamos</h2>
+                <p>
+                    Coletamos informações que você nos fornece diretamente ao:<br>
+                    • Criar uma conta<br>
+                    • Fazer um pedido<br>
+                    • Entrar em contato conosco<br>
+                    • Participar de promoções<br>
+                    • Navegar em nosso site<br><br>
+                    
+                    Essas informações podem incluir: nome, e-mail, telefone, endereço, CPF e dados de pagamento.
+                </p>
+
+                <h2>2. Como Usamos Suas Informações</h2>
+                <p>
+                    Utilizamos suas informações para:<br>
+                    • Processar e entregar seus pedidos<br>
+                    • Enviar comunicações sobre seu pedido<br>
+                    • Melhorar nossos produtos e serviços<br>
+                    • Prevenir fraudes<br>
+                    • Enviar ofertas e novidades (se você concordar)<br>
+                    • Cumprir obrigações legais
+                </p>
+
+                <h2>3. Compartilhamento de Informações</h2>
+                <p>
+                    Não vendemos suas informações pessoais. Compartilhamos apenas com:<br>
+                    • Transportadoras (para entrega)<br>
+                    • Processadores de pagamento (para transações)<br>
+                    • Fornecedores de serviços essenciais<br>
+                    • Autoridades (quando exigido por lei)
+                </p>
+
+                <h2>4. Segurança dos Dados</h2>
+                <p>
+                    Implementamos medidas de segurança técnicas e organizacionais para proteger suas informações, incluindo criptografia SSL, servidores seguros e controle de acesso restrito.
+                </p>
+
+                <h2>5. Seus Direitos (LGPD)</h2>
+                <p>
+                    Você tem direito a:<br>
+                    • Acessar seus dados<br>
+                    • Corrigir dados incompletos ou incorretos<br>
+                    • Solicitar exclusão de dados<br>
+                    • Revogar consentimento<br>
+                    • Portabilidade de dados<br><br>
+                    
+                    Para exercer seus direitos, entre em contato: <a href="mailto:mauriciodecamposhihi@gmail.com" style="color: var(--primary-red);">mauriciodecamposhihi@gmail.com</a>
+                </p>
+
+                <h2>6. Cookies</h2>
+                <p>
+                    Utilizamos cookies para melhorar sua experiência de navegação, lembrar suas preferências e analisar o tráfego do site. Você pode configurar seu navegador para recusar cookies, mas isso pode afetar algumas funcionalidades.
+                </p>
+
+                <h2>7. Alterações nesta Política</h2>
+                <p>
+                    Podemos atualizar esta política periodicamente. Notificaremos sobre mudanças significativas por e-mail ou por meio de aviso em nosso site.
+                </p>
+
+                <h2>8. Contato</h2>
+                <p>
+                    Para questões sobre privacidade:<br>
+                    E-mail: <a href="mailto:mauriciodecamposhihi@gmail.com" style="color: var(--primary-red);">mauriciodecamposhihi@gmail.com</a><br>
+                    Responsável: Equipe Vestappe
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Termos de Uso Page -->
+    <div id="termosPage" class="hidden">
+        <section class="content-page">
+            <div class="container">
+                <a href="#" onclick="showPage('home')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+                <h1>TERMOS DE USO</h1>
+                
+                <p><em>Última atualização: Dezembro de 2024</em></p>
+
+                <h2>1. Aceitação dos Termos</h2>
+                <p>
+                    Ao acessar e usar o site da Vestappe, você concorda com estes Termos de Uso. Se não concordar, por favor, não utilize nossos serviços.
+                </p>
+
+                <h2>2. Cadastro e Conta</h2>
+                <p>
+                    • Você deve ter pelo menos 18 anos para criar uma conta<br>
+                    • É responsável por manter a confidencialidade de sua senha<br>
+                    • Deve fornecer informações precisas e atualizadas<br>
+                    • É responsável por todas as atividades em sua conta<br>
+                    • Notifique-nos imediatamente sobre qualquer uso não autorizado
+                </p>
+
+                <h2>3. Preços e Pagamento</h2>
+                <p>
+                    • Todos os preços estão em Reais (BRL)<br>
+                    • Preços e promoções podem mudar sem aviso prévio<br>
+                    • Reservamo-nos o direito de cancelar pedidos com erros de precificação<br>
+                    • O pagamento deve ser aprovado para processamento do pedido<br>
+                    • Você é responsável por quaisquer taxas bancárias
+                </p>
+
+                <h2>4. Pedidos e Entregas</h2>
+                <p>
+                    • A confirmação do pedido está sujeita à aprovação do pagamento<br>
+                    • Prazos de entrega são estimativas e podem variar<br>
+                    • Não nos responsabilizamos por atrasos de transportadoras<br>
+                    • É sua responsabilidade fornecer endereço correto<br>
+                    • Você deve inspecionar os produtos na entrega
+                </p>
+
+                <h2>5. Propriedade Intelectual</h2>
+                <p>
+                    Todo o conteúdo do site (textos, imagens, logos, design) é propriedade da Vestappe ou licenciado para uso. É proibido copiar, reproduzir ou usar sem autorização expressa.
+                </p>
+
+                <h2>6. Uso Proibido</h2>
+                <p>
+                    Você concorda em NÃO:<br>
+                    • Usar o site para fins ilegais<br>
+                    • Tentar hackear ou comprometer a segurança<br>
+                    • Fazer engenharia reversa do site<br>
+                    • Coletar dados de outros usuários<br>
+                    • Fazer spam ou phishing<br>
+                    • Violar direitos de terceiros
+                </p>
+
+                <h2>7. Limitação de Responsabilidade</h2>
+                <p>
+                    A Vestappe não se responsabiliza por:<br>
+                    • Danos indiretos ou consequenciais<br>
+                    • Perda de lucros ou dados<br>
+                    • Interrupções do serviço<br>
+                    • Ações de terceiros<br>
+                    • Caso fortuito ou força maior
+                </p>
+
+                <h2>8. Rescisão</h2>
+                <p>
+                    Podemos suspender ou encerrar sua conta a qualquer momento por violação destes termos, atividade suspeita ou a nosso critério, sem aviso prévio e sem reembolso.
+                </p>
+
+                <h2>9. Lei Aplicável</h2>
+                <p>
+                    Estes termos são regidos pelas leis brasileiras. Qualquer disputa será resolvida no foro da comarca de São Paulo, SP.
+                </p>
+
+                <h2>10. Alterações nos Termos</h2>
+                <p>
+                    Reservamo-nos o direito de modificar estes termos a qualquer momento. Mudanças entram em vigor imediatamente após publicação no site.
+                </p>
+
+                <h2>11. Contato</h2>
+                <p>
+                    Dúvidas sobre os Termos de Uso?<br>
+                    E-mail: <a href="mailto:mauriciodecamposhihi@gmail.com" style="color: var(--primary-red);">mauriciodecamposhihi@gmail.com</a>
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contato Page -->
+    <div id="contatoPage" class="hidden">
+        <section class="content-page">
+            <div class="container">
+                <a href="#" onclick="showPage('home')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+                <h1>CONTATO</h1>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Fale Conosco</h2>
+                        <p>
+                            Estamos aqui para ajudar! Entre em contato através dos canais abaixo:
+                        </p>
+                        
+                        <div style="margin: 30px 0;">
+                            <h4 style="color: var(--primary-red); margin-bottom: 15px;"><i class="fas fa-envelope"></i> E-mail</h4>
+                            <p><a href="mailto:mauriciodecamposhihi@gmail.com" style="color: var(--primary-red); font-size: 1.1rem;">mauriciodecamposhihi@gmail.com</a></p>
+                            <p class="text-muted">Respondemos em até 24 horas</p>
+                        </div>
+
+                        <div style="margin: 30px 0;">
+                            <h4 style="color: var(--primary-red); margin-bottom: 15px;"><i class="fab fa-whatsapp"></i> WhatsApp</h4>
+                            <p style="font-size: 1.1rem;">(11) 99999-9999</p>
+                            <p class="text-muted">Seg a Sex: 9h às 18h<br>Sáb: 9h às 13h</p>
+                        </div>
+
+                        <div style="margin: 30px 0;">
+                            <h4 style="color: var(--primary-red); margin-bottom: 15px;"><i class="fas fa-map-marker-alt"></i> Endereço</h4>
+                            <p>São Paulo - SP<br>Brasil</p>
+                        </div>
+
+                        <div style="margin: 30px 0;">
+                            <h4 style="color: var(--primary-red); margin-bottom: 15px;"><i class="fas fa-share-alt"></i> Redes Sociais</h4>
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h2>Envie uma Mensagem</h2>
+                        <form style="margin-top: 30px;">
+                            <div class="mb-3">
+                                <label class="form-label">Nome Completo</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">E-mail</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Telefone</label>
+                                <input type="tel" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Assunto</label>
+                                <select class="form-control">
+                                    <option>Dúvidas sobre pedido</option>
+                                    <option>Trocas e devoluções</option>
+                                    <option>Produtos</option>
+                                    <option>Sugestões</option>
+                                    <option>Reclamações</option>
+                                    <option>Outros</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Mensagem</label>
+                                <textarea class="form-control" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-add-cart" style="width: 100%;">ENVIAR MENSAGEM</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-user-circle"></i> LOGIN
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">E-mail</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Senha</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">
+                                Lembrar de mim
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-add-cart" style="width: 100%;">
+                            ENTRAR
+                        </button>
+                        <div class="text-center mt-3">
+                            <a href="#" style="color: var(--primary-red);">Esqueci minha senha</a>
+                        </div>
+                        <hr style="margin: 25px 0; border-color: var(--light-gray);">
+                        <div class="text-center">
+                            <p class="mb-2">Ainda não tem conta?</p>
+                            <button type="button" class="btn-cart" style="width: 100%;">
+                                CRIAR CONTA
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="footer-title">VESTAPPE</h3>
+                    <p class="about-text">
+                        A Vestappe nasceu da paixão por moda masculina de qualidade. Somos uma marca que une estilo urbano com conforto excepcional, oferecendo peças cuidadosamente selecionadas para homens que valorizam autenticidade e qualidade.
+                    </p>
+                    <p class="about-text mt-3">
+                        Trabalhamos com dropshipping para garantir os melhores preços sem comprometer a qualidade. Cada produto é testado e aprovado por nossa equipe antes de chegar até você.
+                    </p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h4 class="footer-title">INSTITUCIONAL</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('sobre')">Sobre Nós</a></li>
+                        <li><a href="#" onclick="showPage('historia')">Nossa História</a></li>
+                        <li><a href="#" onclick="showPage('trabalheConosco')">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h4 class="footer-title">ATENDIMENTO</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('ajuda')">Central de Ajuda</a></li>
+                        <li><a href="#" onclick="showPage('trocas')">Trocas e Devoluções</a></li>
+                        <li><a href="#" onclick="showPage('rastreamento')">Rastreamento</a></li>
+                        <li><a href="#" onclick="showPage('pagamento')">Formas de Pagamento</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h4 class="footer-title">CATEGORIAS</h4>
+                    <ul class="footer-links">
+                        <li><a href="#categorias" onclick="showPage('home')">Camisetas</a></li>
+                        <li><a href="#categorias" onclick="showPage('home')">Regatas</a></li>
+                        <li><a href="#categorias" onclick="showPage('home')">Moletons</a></li>
+                        <li><a href="#categorias" onclick="showPage('home')">Calças</a></li>
+                        <li><a href="#categorias" onclick="showPage('home')">Jaquetas</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2">
+                    <h4 class="footer-title">CONTATO</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:mauriciodecamposhihi@gmail.com">contato@vestappe.com</a></li>
+                        <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-map-marker-alt"></i> São Paulo, SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Vestappe - Todos os direitos reservados | CNPJ: 00.000.000/0001-00</p>
+                <p class="mt-2">
+                    <a href="#" onclick="showPage('privacidade')" style="color: #888; text-decoration: none; margin: 0 10px;">Política de Privacidade</a> |
+                    <a href="#" onclick="showPage('termos')" style="color: #888; text-decoration: none; margin: 0 10px;">Termos de Uso</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const theme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
+            localStorage.setItem('theme', theme);
+        }
+
+        // Load saved theme
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+            }
+        });
+
+        // Page Navigation
+        function showPage(pageName) {
+            const pages = ['home', 'sobre', 'historia', 'trabalheConosco', 'ajuda', 'trocas', 'rastreamento', 'pagamento', 'privacidade', 'termos', 'contato'];
+            
+            pages.forEach(page => {
+                const element = document.getElementById(page + 'Page');
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+            
+            const targetPage = document.getElementById(pageName + 'Page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Close mobile menu
+            const navbarCollapse = document.getElementById('navbarNav');
+            if (navbarCollapse.classList.contains('show')) {
+                bootstrap.Collapse.getInstance(navbarCollapse).hide();
+            }
+        }
+
+        // Login Modal
+        let loginModal;
+        function openLoginModal() {
+            if (!loginModal) {
+                loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+            }
+            loginModal.show();
+        }
+
+        // Cart functionality
+        let cartCount = 0;
+        document.querySelectorAll('.btn-add-cart').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (!this.classList.contains('added')) {
+                    openLoginModal();
+                }
+            });
+        });
+
+        // Login form submit
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            loginModal.hide();
+            alert('Login realizado com sucesso! Agora você pode adicionar produtos ao carrinho.');
+            
+            // Enable add to cart
+            document.querySelectorAll('.btn-add-cart').forEach(btn => {
+                btn.classList.add('added');
+                btn.onclick = function() {
+                    cartCount++;
+                    document.querySelector('.btn-cart').innerHTML = `<i class="fas fa-shopping-cart"></i> CARRINHO (${cartCount})`;
+                    
+                    this.innerHTML = '<i class="fas fa-check"></i> ADICIONADO!';
+                    this.style.backgroundColor = '#28a745';
+                    setTimeout(() => {
+                        this.innerHTML = 'ADICIONAR AO CARRINHO';
+                        this.style.backgroundColor = '';
+                    }, 2000);
+                };
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+<div id="historiaPage" class="hidden">
+        <section class="content-page">
+            <div class="container">
+                <a href="#" onclick="showPage('home')" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar
